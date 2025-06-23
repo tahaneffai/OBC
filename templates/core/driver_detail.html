@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ driver.first_name }} {{ driver.last_name }} - Taxi OBC{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="h-20 w-20 rounded-full bg-gray-200 flex items-center justify-center">
+                        <span class="text-2xl text-gray-500 font-medium">{{ driver.first_name|first }}{{ driver.last_name|first }}</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">{{ driver.first_name }} {{ driver.last_name }}</h1>
+                        <p class="text-gray-500">{{ driver.email }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="px-3 py-1 rounded-full text-sm font-medium {% if driver.is_active %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                        {{ driver.is_active|yesno:"Active,Inactive" }}
+                    </span>
+                    <a href="#" class="text-blue-600 hover:text-blue-900">Edit</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Information -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Driver Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-sm text-gray-500">License Number</p>
+                    <p class="text-gray-900">{{ driver.license_number }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Phone Number</p>
+                    <p class="text-gray-900">{{ driver.phone_number }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Rating</p>
+                    <div class="flex items-center">
+                        <span class="text-gray-900">{{ driver.rating }}</span>
+                        <svg class="ml-1 w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Member Since</p>
+                    <p class="text-gray-900">{{ driver.created_at|date:"F j, Y" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Trips -->
+        {% if active_trips %}
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Active Trips</h2>
+            <div class="space-y-4">
+                {% for trip in active_trips %}
+                <div class="border rounded-lg p-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500">From</p>
+                            <p class="text-gray-900">{{ trip.start_location }}</p>
+                            <p class="text-sm text-gray-500 mt-2">To</p>
+                            <p class="text-gray-900">{{ trip.end_location }}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Started</p>
+                            <p class="text-gray-900">{{ trip.start_time|date:"g:i A" }}</p>
+                            <p class="text-sm text-gray-500 mt-2">Duration</p>
+                            <p class="text-gray-900">{{ trip.duration }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Trips -->
+        {% if recent_trips %}
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Trips</h2>
+            <div class="space-y-4">
+                {% for trip in recent_trips %}
+                <div class="border rounded-lg p-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm text-gray-500">From</p>
+                            <p class="text-gray-900">{{ trip.start_location }}</p>
+                            <p class="text-sm text-gray-500 mt-2">To</p>
+                            <p class="text-gray-900">{{ trip.end_location }}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Date</p>
+                            <p class="text-gray-900">{{ trip.end_time|date:"M j, Y" }}</p>
+                            <p class="text-sm text-gray-500 mt-2">Fare</p>
+                            <p class="text-gray-900">${{ trip.fare|default:"0.00" }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

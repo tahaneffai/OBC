@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Media Player - Taxi OBC{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-4rem)] p-6 relative overflow-hidden">
+    <!-- Background Effects -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/5 via-transparent to-transparent"></div>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600">
+                    🎵 Media Player
+                </span>
+            </h1>
+            <p class="text-gray-400 text-xl font-light tracking-wide">
+                Listen to your favorite music and radio stations
+            </p>
+        </div>
+
+        <!-- Bluetooth Section -->
+        <div class="bg-gray-900/90 backdrop-blur-sm rounded-2xl p-8 mb-12 border border-purple-500/20 
+                    transform transition-all duration-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold text-purple-400 mb-2">📡 Bluetooth Status</h2>
+                    <p class="text-gray-400" id="bluetooth-status">Not Connected</p>
+                </div>
+                <button id="bluetooth-toggle" 
+                        class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl 
+                               transition-all duration-300 transform hover:scale-105 
+                               focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50">
+                    Connect Bluetooth
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Music Player Section -->
+            <div class="space-y-6">
+                <div class="bg-gray-900/90 backdrop-blur-sm rounded-xl p-6 border border-purple-500/20">
+                    <h2 class="text-2xl font-semibold text-purple-400 mb-6">Music Player</h2>
+                    
+                    <!-- Audio Player -->
+                    <div class="mb-6">
+                        <audio id="audio-player" class="w-full" controls preload="metadata">
+                            <source src="" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div id="player-error" class="text-red-500 text-sm mt-2 hidden"></div>
+                    </div>
+
+                    <!-- Song List -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-medium text-white mb-4">Your Music</h3>
+                        <div class="space-y-2 max-h-[400px] overflow-y-auto">
+                            <!-- Sample Music Items -->
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song1.mp3.mp3', 'Midnight City', 'M83')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">Midnight City</p>
+                                        <p class="text-gray-400 text-sm">M83</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">4:03</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song2.mp3', 'Starlight', 'Muse')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">l'hymme national du maroc</p>
+                                        <p class="text-gray-400 text-sm">Muse</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">4:00</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song3.mp3', 'Digital Love', 'Daft Punk')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">Digital Love</p>
+                                        <p class="text-gray-400 text-sm">Daft Punk</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">4:58</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song4.mp3', 'Clarity', 'Zedd ft. Foxes')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">Clarity</p>
+                                        <p class="text-gray-400 text-sm">Zedd ft. Foxes</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">4:31</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song5.mp3', 'One More Time', 'Daft Punk')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">One More Time</p>
+                                        <p class="text-gray-400 text-sm">Daft Punk</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">5:20</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}songs/song6.mp3', 'Strobe', 'Deadmau5')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">Strobe</p>
+                                        <p class="text-gray-400 text-sm">Deadmau5</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">10:33</span>
+                            </div>
+
+                            {% for item in media_items %}
+                            {% if item.media_type == 'audio' %}
+                            <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800/80 transition-colors cursor-pointer"
+                                 onclick="playSong('{{ MEDIA_URL }}{{ item.file_path }}', '{{ item.title }}', '{{ item.artist }}')">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                    </svg>
+                                    <div>
+                                        <p class="text-white font-medium">{{ item.title }}</p>
+                                        <p class="text-gray-400 text-sm">{{ item.artist }}</p>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 text-sm">{{ item.duration }}s</span>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radio Section -->
+            <div class="space-y-6">
+                <div class="bg-gray-900/90 backdrop-blur-sm rounded-xl p-6 border border-purple-500/20">
+                    <h2 class="text-2xl font-semibold text-purple-400 mb-6">Radio Stations</h2>
+                    
+                    <!-- Radio Player -->
+                    <div class="space-y-6">
+                        <!-- Radio Station 1 -->
+                        <div class="bg-gray-800/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-medium text-white">Radio OBC</h3>
+                                    <p class="text-gray-400 text-sm">Live Music & News</p>
+                                </div>
+                                <button onclick="toggleRadio('radio1')" 
+                                        class="radio-play-btn p-2 bg-purple-600 hover:bg-purple-500 rounded-full transition-colors">
+                                    <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio id="radio1" class="hidden">
+                                <source src="https://stream.example.com/radio1.m3u8" type="application/x-mpegURL">
+                            </audio>
+                        </div>
+
+                        <!-- Radio Station 2 -->
+                        <div class="bg-gray-800/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-medium text-white">Taxi FM</h3>
+                                    <p class="text-gray-400 text-sm">Traffic & Music</p>
+                                </div>
+                                <button onclick="toggleRadio('radio2')" 
+                                        class="radio-play-btn p-2 bg-purple-600 hover:bg-purple-500 rounded-full transition-colors">
+                                    <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio id="radio2" class="hidden">
+                                <source src="https://stream.example.com/radio2.m3u8" type="application/x-mpegURL">
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Bluetooth Toggle Functionality
+const bluetoothToggle = document.getElementById('bluetooth-toggle');
+const bluetoothStatus = document.getElementById('bluetooth-status');
+let isConnected = false;
+
+bluetoothToggle.addEventListener('click', () => {
+    isConnected = !isConnected;
+    bluetoothStatus.textContent = isConnected ? 'Connected' : 'Not Connected';
+    bluetoothToggle.textContent = isConnected ? 'Disconnect Bluetooth' : 'Connect Bluetooth';
+    bluetoothToggle.classList.toggle('bg-purple-600');
+    bluetoothToggle.classList.toggle('bg-red-600');
+});
+
+let currentRadio = null;
+
+function playSong(filePath, title, artist) {
+    const player = document.getElementById('audio-player');
+    const errorDiv = document.getElementById('player-error');
+    
+    // Reset error message
+    errorDiv.classList.add('hidden');
+    errorDiv.textContent = '';
+    
+    // Update player title
+    const playerTitle = document.createElement('div');
+    playerTitle.className = 'text-white font-medium mt-2';
+    playerTitle.textContent = `${title} - ${artist}`;
+    
+    const playerContainer = player.parentElement;
+    const existingTitle = playerContainer.querySelector('.player-title');
+    if (existingTitle) {
+        existingTitle.remove();
+    }
+    playerTitle.classList.add('player-title');
+    playerContainer.appendChild(playerTitle);
+
+    // Set up error handling
+    player.onerror = function() {
+        errorDiv.textContent = 'Error loading audio file. Please try again.';
+        errorDiv.classList.remove('hidden');
+        console.error('Audio error:', player.error);
+    };
+
+    // Load and play the audio
+    player.src = filePath;
+    const playPromise = player.play();
+    
+    if (playPromise !== undefined) {
+        playPromise.catch(error => {
+            errorDiv.textContent = 'Error playing audio. Please try again.';
+            errorDiv.classList.remove('hidden');
+            console.error('Playback error:', error);
+        });
+    }
+}
+
+function toggleRadio(radioId) {
+    const radio = document.getElementById(radioId);
+    const button = radio.parentElement.querySelector('.radio-play-btn');
+    
+    // Stop current radio if playing
+    if (currentRadio && currentRadio !== radio) {
+        currentRadio.pause();
+        currentRadio.currentTime = 0;
+        currentRadio.parentElement.querySelector('.radio-play-btn').innerHTML = `
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        `;
+    }
+    
+    if (radio.paused) {
+        radio.play();
+        currentRadio = radio;
+        button.innerHTML = `
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        `;
+    } else {
+        radio.pause();
+        radio.currentTime = 0;
+        currentRadio = null;
+        button.innerHTML = `
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        `;
+    }
+}
+</script>
+{% endblock %} 

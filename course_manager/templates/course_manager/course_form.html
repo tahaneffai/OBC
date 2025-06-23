@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if form.instance.pk %}Edit Course{% else %}Create Course{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-100 mb-8">
+            {% if form.instance.pk %}Edit Course{% else %}Create New Course{% endif %}
+        </h1>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div>
+                <label for="{{ form.course_type.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">Course Type</label>
+                {{ form.course_type }}
+            </div>
+
+            <div>
+                <label for="{{ form.start_location.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">Start Location</label>
+                {{ form.start_location }}
+            </div>
+
+            <div>
+                <label for="{{ form.end_location.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">End Location</label>
+                {{ form.end_location }}
+            </div>
+
+            <div>
+                <label for="{{ form.duration.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">Duration (minutes)</label>
+                {{ form.duration }}
+            </div>
+
+            <div>
+                <label for="{{ form.price.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">Price</label>
+                {{ form.price }}
+            </div>
+
+            <div>
+                <label for="{{ form.notes.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">Additional Notes</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="flex justify-end space-x-4">
+                <a href="{% url 'course_manager:course_list' %}" class="px-6 py-2.5 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-200">
+                    Cancel
+                </a>
+                <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-colors duration-200">
+                    {% if form.instance.pk %}Update Course{% else %}Create Course{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %} 

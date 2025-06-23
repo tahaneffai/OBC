@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Course - Taxi OBC{% endblock %}
+
+{% block extra_head %}
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""/>
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-4rem)] p-6 relative overflow-hidden">
+    <!-- Background Effects -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/5 via-transparent to-transparent"></div>
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600">
+                    📚 Create New Course
+                </span>
+            </h1>
+            <p class="text-gray-400 text-xl font-light tracking-wide">
+                Add a new course to the training program
+            </p>
+    </div>
+
+        <!-- Form Card -->
+        <div class="bg-gray-900/90 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/20 
+                    transform transition-all duration-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Course Name -->
+                <div class="space-y-2">
+                    <label for="id_name" class="block text-lg font-medium text-purple-400">
+                        Course Name
+                    </label>
+                    <input type="text" name="name" id="id_name" required
+                           class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/20 rounded-xl
+                                  text-white placeholder-gray-500 focus:outline-none focus:border-purple-500
+                                  focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                           placeholder="Enter course name">
+                </div>
+
+                <!-- Course Type -->
+                <div class="space-y-2">
+                    <label for="id_course_type" class="block text-lg font-medium text-purple-400">
+                        Course Type
+                    </label>
+                    <select name="course_type" id="id_course_type" required
+                            class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/20 rounded-xl
+                                   text-white focus:outline-none focus:border-purple-500
+                                   focus:ring-2 focus:ring-purple-500/20 transition-all duration-300">
+                        <option value="" disabled selected>Select course type</option>
+                        <option value="theory">Theory</option>
+                        <option value="practical">Practical</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="space-y-2">
+                    <label for="id_description" class="block text-lg font-medium text-purple-400">
+                        Description
+                    </label>
+                    <textarea name="description" id="id_description" rows="4" required
+                              class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/20 rounded-xl
+                                     text-white placeholder-gray-500 focus:outline-none focus:border-purple-500
+                                     focus:ring-2 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                              placeholder="Enter course description"></textarea>
+                </div>
+
+                <!-- Duration -->
+                <div class="space-y-2">
+                    <label for="id_duration" class="block text-lg font-medium text-purple-400">
+                        Duration (hours)
+                    </label>
+                    <input type="number" name="duration" id="id_duration" required min="1"
+                           class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/20 rounded-xl
+                                  text-white placeholder-gray-500 focus:outline-none focus:border-purple-500
+                                  focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                           placeholder="Enter duration in hours">
+                </div>
+
+                <!-- Location Map -->
+                <div class="space-y-2">
+                    <label class="block text-lg font-medium text-purple-400">
+                        Course Location
+                    </label>
+                    <div id="map" class="w-full h-64 rounded-xl border border-purple-500/20 overflow-hidden"></div>
+                    <input type="hidden" name="latitude" id="latitude" value="">
+                    <input type="hidden" name="longitude" id="longitude" value="">
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit"
+                            class="w-full px-6 py-4 bg-purple-600 hover:bg-purple-500 text-white rounded-xl
+                                   font-semibold text-lg transition-all duration-300 transform hover:scale-[1.02]
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50
+                                   shadow-lg hover:shadow-purple-500/25">
+                        Create Course
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-8">
+            <a href="{% url 'course_manager:course_list' %}" 
+               class="inline-flex items-center text-purple-400 hover:text-purple-300 transition-colors duration-300">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Back to Course List
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom scrollbar for select and textarea */
+    select::-webkit-scrollbar,
+    textarea::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    select::-webkit-scrollbar-track,
+    textarea::-webkit-scrollbar-track {
+        background: rgba(31, 41, 55, 0.5);
+        border-radius: 4px;
+    }
+
+    select::-webkit-scrollbar-thumb,
+    textarea::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.5);
+        border-radius: 4px;
+    }
+
+    select::-webkit-scrollbar-thumb:hover,
+    textarea::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.7);
+    }
+
+    /* Remove number input arrows */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    /* Map Styles */
+    .leaflet-container {
+        background-color: #1f2937 !important;
+    }
+    .leaflet-control-zoom a {
+        background-color: #374151 !important;
+        color: #e5e7eb !important;
+        border-color: #4b5563 !important;
+    }
+    .leaflet-control-zoom a:hover {
+        background-color: #4b5563 !important;
+    }
+    .leaflet-popup-content-wrapper {
+        background-color: #1f2937 !important;
+        color: #e5e7eb !important;
+    }
+    .leaflet-popup-tip {
+        background-color: #1f2937 !important;
+    }
+</style>
+
+<script>
+    // Initialize map
+    document.addEventListener('DOMContentLoaded', function() {
+        // Default location (Tangier, Morocco)
+        const defaultLat = 35.7595;
+        const defaultLng = -5.8330;
+        
+        // Create map
+        const map = L.map('map').setView([defaultLat, defaultLng], 13);
+        
+        // Add dark theme tile layer
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Add marker
+        let marker = L.marker([defaultLat, defaultLng], {
+            draggable: true
+        }).addTo(map);
+
+        // Update hidden inputs when marker is dragged
+        marker.on('dragend', function(event) {
+            const position = marker.getLatLng();
+            document.getElementById('latitude').value = position.lat;
+            document.getElementById('longitude').value = position.lng;
+        });
+
+        // Set initial values
+        document.getElementById('latitude').value = defaultLat;
+        document.getElementById('longitude').value = defaultLng;
+
+        // Add click event to map
+        map.on('click', function(event) {
+            marker.setLatLng(event.latlng);
+            document.getElementById('latitude').value = event.latlng.lat;
+            document.getElementById('longitude').value = event.latlng.lng;
+        });
+    });
+</script>
+{% endblock %} 

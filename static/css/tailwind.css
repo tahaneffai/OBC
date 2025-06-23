@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary-purple: #8B5CF6;
+        --primary-purple-dark: #6D28D9;
+        --primary-purple-light: #A78BFA;
+    }
+    
+    body {
+        @apply bg-gray-900 text-gray-100;
+    }
+}
+
+@layer components {
+    .glow {
+        @apply shadow-[0_0_20px_rgba(139,92,246,0.3)];
+    }
+
+    .glow:hover {
+        @apply shadow-[0_0_30px_rgba(139,92,246,0.5)];
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent;
+    }
+}
+
+@layer utilities {
+    .animate-pulse-subtle {
+        animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+@keyframes pulse-subtle {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+} 

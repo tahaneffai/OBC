@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Taxi OBC{% endblock %}</title>
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        purple: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                            950: '#3b0764',
+                        },
+                    },
+                    animation: {
+                        'pulse-subtle': 'pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                        'slide-in': 'slide-in 0.5s ease-out',
+                    },
+                    keyframes: {
+                        'pulse-subtle': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.8 },
+                        },
+                        'glow': {
+                            '0%, 100%': { textShadow: '0 0 10px rgba(168, 85, 247, 0.5)' },
+                            '50%': { textShadow: '0 0 20px rgba(168, 85, 247, 0.8)' },
+                        },
+                        'slide-in': {
+                            '0%': { transform: 'translateY(-100%)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(168, 85, 247, 0.8); }
+        }
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes slide-in {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-in {
+            animation: slide-in 0.5s ease-out;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .timer-digit {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            animation: glow 2s infinite;
+        }
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+        }
+        .timer-container {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+        .timer-container:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+        }
+        .timer-separator {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="h-full bg-gray-900 text-white">
+    <!-- Main Layout Container -->
+    <div class="flex flex-col h-screen">
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto pb-20">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="fixed bottom-0 left-0 right-0 z-50">
+            <!-- Animated Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-800/95 to-gray-900/90 backdrop-blur-xl"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-blue-500/10 animate-gradient-x"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/5 via-transparent to-transparent animate-pulse-slow"></div>
+            
+            <!-- Navigation Content -->
+            <div class="relative max-w-screen-xl mx-auto px-4">
+                <div class="flex justify-evenly items-center h-20">
+                    <!-- Home Link -->
+                    <a href="{% url 'core:home' %}" 
+                       class="group relative flex flex-col items-center justify-center w-20 transition-all duration-300 hover:scale-110">
+                        <div class="relative">
+                            <!-- Glowing Light Effect -->
+                            <div class="absolute inset-0 bg-purple-500/30 rounded-full blur-xl transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="absolute inset-0 bg-purple-500/20 rounded-full blur-lg transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="relative p-2 rounded-full {% if request.resolver_match.url_name == 'home' %}bg-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.5)]{% endif %} group-hover:bg-purple-500/20 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                                <svg class="w-6 h-6 transform group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xs mt-1 font-medium tracking-wide transform group-hover:translate-y-1 transition-transform duration-300">Home</span>
+                    </a>
+
+                    <!-- Media Link -->
+                    <a href="{% url 'media_control:media_home' %}" 
+                       class="group relative flex flex-col items-center justify-center w-20 transition-all duration-300 hover:scale-110">
+                        <div class="relative">
+                            <!-- Glowing Light Effect -->
+                            <div class="absolute inset-0 bg-purple-500/30 rounded-full blur-xl transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="absolute inset-0 bg-purple-500/20 rounded-full blur-lg transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="relative p-2 rounded-full {% if 'media_control' in request.resolver_match.namespace %}bg-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.5)]{% endif %} group-hover:bg-purple-500/20 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                                <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xs mt-1 font-medium tracking-wide transform group-hover:translate-y-1 transition-transform duration-300">Media</span>
+                    </a>
+
+                    <!-- Timer Display -->
+                    <div class="flex flex-col items-center justify-center w-20">
+                        <div class="relative">
+                            <!-- Timer Container -->
+                            <div class="relative w-12 h-12 rounded-full bg-gray-900/90 backdrop-blur-xl border-2 border-purple-500/30 
+                                      flex items-center justify-center
+                                      shadow-[0_0_15px_rgba(168,85,247,0.3)]
+                                      transition-all duration-300">
+                                <!-- Timer Icon -->
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Time Display -->
+                        <div class="mt-2 px-4 py-1.5 rounded-lg bg-gray-900/90 border-2 border-purple-500/30
+                                  shadow-[0_0_15px_rgba(168,85,247,0.3)]
+                                  transition-all duration-300">
+                            <div class="text-sm font-mono font-bold text-purple-400 timer-display tracking-wider">00:00:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Courses Link -->
+                    <a href="{% url 'course_manager:course_list' %}" 
+                       class="group relative flex flex-col items-center justify-center w-20 transition-all duration-300 hover:scale-110">
+                        <div class="relative">
+                            <!-- Glowing Light Effect -->
+                            <div class="absolute inset-0 bg-purple-500/30 rounded-full blur-xl transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="absolute inset-0 bg-purple-500/20 rounded-full blur-lg transform scale-0 group-hover:scale-100 transition-transform duration-300 animate-pulse"></div>
+                            <div class="relative p-2 rounded-full {% if 'course_manager' in request.resolver_match.namespace %}bg-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.5)]{% endif %} group-hover:bg-purple-500/20 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                                <svg class="w-6 h-6 transform group-hover:-rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xs mt-1 font-medium tracking-wide transform group-hover:translate-y-1 transition-transform duration-300">Courses</span>
+                    </a>
+
+                    <!-- Dashboard Link -->
+                    <a href="{% url 'dashboard:dashboard' %}" 
+                       class="group relative flex flex-col items-center justify-center w-20 transition-all duration-300 hover:scale-110">
+                        <div class="relative">
+                            <!-- Glowing Light Effect -->
+                            <div class="absolute inset-0 bg-purple-500/30 rounded-full blur-xl scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                            <div class="absolute inset-0 bg-purple-500/20 rounded-full blur-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                            
+                            <!-- Icon Container -->
+                            <div class="relative w-12 h-12 rounded-full bg-gray-800/80 backdrop-blur-xl border border-purple-500/20 
+                                      flex items-center justify-center
+                                      group-hover:border-purple-500/40 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]
+                                      transition-all duration-300">
+                                <!-- Icon -->
+                                <svg class="w-6 h-6 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-300
+                                           {% if 'dashboard' in request.resolver_match.namespace %}
+                                           text-purple-400
+                                           {% else %}
+                                           text-gray-400 group-hover:text-purple-400
+                                           {% endif %}"
+                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xs mt-1 font-medium tracking-wide transform group-hover:translate-y-1 transition-transform duration-300
+                                    {% if 'dashboard' in request.resolver_match.namespace %}
+                                    text-purple-400
+                                    {% else %}
+                                    text-gray-400 group-hover:text-purple-400
+                                    {% endif %}">
+                            Dashboard
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        </div>
+
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        {% for message in messages %}
+        <div class="rounded-md p-4 mb-4 {% if message.tags == 'success' %}bg-green-500{% elif message.tags == 'error' %}bg-red-500{% else %}bg-blue-500{% endif %} text-white">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <footer class="bg-gray-800 border-t border-purple-500/20 mt-8">
+        <div class="container mx-auto px-4 py-6 text-center text-gray-400">
+            <p>&copy; 2024 Taxi OBC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Timer functionality
+            const timerDisplay = document.querySelector('.timer-display');
+            if (timerDisplay) {
+                function updateTimer() {
+                    const now = new Date();
+                    
+                    // Get hours, minutes, seconds
+                    const hours = now.getHours().toString().padStart(2, '0');
+                    const minutes = now.getMinutes().toString().padStart(2, '0');
+                    const seconds = now.getSeconds().toString().padStart(2, '0');
+                    
+                    // Format time
+                    const formattedTime = `${hours}:${minutes}:${seconds}`;
+                    
+                    // Update display with animation
+                    timerDisplay.textContent = formattedTime;
+                }
+                
+                // Update timer every second
+                setInterval(updateTimer, 1000);
+                updateTimer(); // Initial update
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+    <style>
+        @keyframes gradient-x {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        .animate-gradient-x {
+            animation: gradient-x 15s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes pulse-slow {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .timer-display {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.1em;
+            animation: neon-pulse 2s ease-in-out infinite;
+        }
+        @keyframes neon-pulse {
+            0%, 100% { 
+                text-shadow: 0 0 7px rgba(168, 85, 247, 0.7),
+                            0 0 10px rgba(168, 85, 247, 0.5),
+                            0 0 21px rgba(168, 85, 247, 0.3);
+            }
+            50% { 
+                text-shadow: 0 0 10px rgba(168, 85, 247, 0.9),
+                            0 0 15px rgba(168, 85, 247, 0.7),
+                            0 0 25px rgba(168, 85, 247, 0.5);
+            }
+        }
+    </style>
+</body>
+</html> 
